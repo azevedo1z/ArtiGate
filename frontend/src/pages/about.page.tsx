@@ -22,9 +22,6 @@ const AboutPage: React.FC = () => {
     <Wrapper centered={false}>
       <Container size="lg" className="space-y-12 py-12">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-            About
-          </p>
           <h1 className="text-3xl font-semibold text-ink-800 tracking-tight">
             A conference platform built for{' '}
             <span className="text-primary-500">thoughtful review</span>
@@ -38,10 +35,7 @@ const AboutPage: React.FC = () => {
 
         <div className="space-y-5">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-              Workflow
-            </p>
-            <h2 className="text-2xl font-semibold text-ink-800 tracking-tight">
+            <h2 className="font-serif text-2xl font-semibold text-ink-800 tracking-tight">
               How it works
             </h2>
           </div>
@@ -88,10 +82,7 @@ const AboutPage: React.FC = () => {
 
         <div className="bg-snow rounded-lg border border-ink-100 p-6 space-y-5">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-              Capabilities
-            </p>
-            <h2 className="text-2xl font-semibold text-ink-800 tracking-tight">
+            <h2 className="font-serif text-2xl font-semibold text-ink-800 tracking-tight">
               Key features
             </h2>
           </div>
@@ -178,10 +169,7 @@ const AboutPage: React.FC = () => {
 
         <div className="space-y-5">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-              Process
-            </p>
-            <h2 className="text-2xl font-semibold text-ink-800 tracking-tight">
+            <h2 className="font-serif text-2xl font-semibold text-ink-800 tracking-tight">
               Review cycle
             </h2>
           </div>

@@ -4,12 +4,11 @@ import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import userReducer from '../store/slices/user.slice';
 import rolesReducer from '../store/slices/roles.slice';
+import App from './app';
 
 jest.mock('../config/api.config', () => ({
   API_BASE_URL: 'http://localhost:3000',
 }));
-
-import App from './app';
 
 const createTestStore = () =>
   configureStore({

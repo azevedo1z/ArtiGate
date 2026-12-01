@@ -149,7 +149,7 @@ const SignUpPage: React.FC = () => {
       toast.error(
         extractErrorMessage(
           error,
-          'An error occurred during signup. Please try again.'
+          'Could not create your account. Review the form, then try again.'
         )
       );
     } finally {
@@ -185,9 +185,6 @@ const SignUpPage: React.FC = () => {
         className="max-w-4xl space-y-8 px-4 py-10"
       >
         <div className="space-y-1">
-          <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-            Create account
-          </p>
           <h1 className="text-3xl font-semibold text-ink-800 tracking-tight">
             Join ArtiGate
           </h1>
@@ -202,8 +199,8 @@ const SignUpPage: React.FC = () => {
             <section className="p-6 space-y-5">
               <div className="flex items-center gap-2">
                 <User className="h-4 w-4 text-ink-400" />
-                <h2 className="text-xs font-semibold text-ink-500 uppercase tracking-wide">
-                  Personal Information
+                <h2 className="text-sm font-semibold text-ink-700">
+                  Personal information
                 </h2>
               </div>
 
@@ -211,7 +208,7 @@ const SignUpPage: React.FC = () => {
                 <Input
                   id="name"
                   type="text"
-                  label="Full Name"
+                  label="Full name"
                   placeholder="Enter your full name"
                   value={formData.name}
                   onChange={(e) => handleInputChange('name', e.target.value)}
@@ -222,7 +219,7 @@ const SignUpPage: React.FC = () => {
                 <Input
                   id="email"
                   type="email"
-                  label="Email Address"
+                  label="Email address"
                   placeholder="Enter your email"
                   value={formData.email}
                   onChange={(e) => handleInputChange('email', e.target.value)}
@@ -235,7 +232,7 @@ const SignUpPage: React.FC = () => {
                 <Input
                   id="phone"
                   type="tel"
-                  label="Phone Number"
+                  label="Phone number"
                   placeholder="Enter your phone number"
                   value={formData.phone}
                   onChange={(e) => handleInputChange('phone', e.target.value)}
@@ -245,7 +242,7 @@ const SignUpPage: React.FC = () => {
                 />
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-ink-600 uppercase tracking-wide block">
+                  <label className="text-xs font-medium text-ink-600 block">
                     Role(s) <span className="text-red-500">*</span>
                   </label>
                   <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
@@ -290,6 +287,9 @@ const SignUpPage: React.FC = () => {
                       <Eye className="h-4 w-4" />
                     )
                   }
+                  trailingIconLabel={
+                    showPassword ? 'Hide password' : 'Show password'
+                  }
                   onTrailingIconClick={() => setShowPassword(!showPassword)}
                   required
                 />
@@ -297,7 +297,7 @@ const SignUpPage: React.FC = () => {
                 <Input
                   id="passwordConfirmation"
                   type={showPasswordConfirmation ? 'text' : 'password'}
-                  label="Confirm Password"
+                  label="Confirm password"
                   placeholder="Confirm your password"
                   value={formData.passwordConfirmation}
                   onChange={(e) =>
@@ -311,6 +311,11 @@ const SignUpPage: React.FC = () => {
                       <Eye className="h-4 w-4" />
                     )
                   }
+                  trailingIconLabel={
+                    showPasswordConfirmation
+                      ? 'Hide password confirmation'
+                      : 'Show password confirmation'
+                  }
                   onTrailingIconClick={() =>
                     setShowPasswordConfirmation(!showPasswordConfirmation)
                   }
@@ -322,8 +327,8 @@ const SignUpPage: React.FC = () => {
             <section className="p-6 space-y-5">
               <div className="flex items-center gap-2">
                 <HomeIcon className="h-4 w-4 text-ink-400" />
-                <h2 className="text-xs font-semibold text-ink-500 uppercase tracking-wide">
-                  Home Address
+                <h2 className="text-sm font-semibold text-ink-700">
+                  Home address
                 </h2>
               </div>
 
@@ -331,7 +336,7 @@ const SignUpPage: React.FC = () => {
                 <Input
                   id="homeZipCode"
                   type="text"
-                  label="ZIP Code"
+                  label="ZIP code"
                   placeholder="Enter ZIP code"
                   value={formData.homeZipCode}
                   onChange={(e) =>
@@ -351,7 +356,7 @@ const SignUpPage: React.FC = () => {
                   <Input
                     id="homeStreet"
                     type="text"
-                    label="Street Address"
+                    label="Street address"
                     placeholder="Enter street address"
                     value={formData.homeStreet}
                     onChange={(e) =>
@@ -425,8 +430,8 @@ const SignUpPage: React.FC = () => {
             <section className="p-6 space-y-5">
               <div className="flex items-center gap-2">
                 <Building className="h-4 w-4 text-ink-400" />
-                <h2 className="text-xs font-semibold text-ink-500 uppercase tracking-wide">
-                  Work Address
+                <h2 className="text-sm font-semibold text-ink-700">
+                  Work address
                 </h2>
               </div>
 
@@ -434,7 +439,7 @@ const SignUpPage: React.FC = () => {
                 <Input
                   id="jobZipCode"
                   type="text"
-                  label="ZIP Code"
+                  label="ZIP code"
                   placeholder="Enter ZIP code"
                   value={formData.jobZipCode}
                   onChange={(e) =>
@@ -454,7 +459,7 @@ const SignUpPage: React.FC = () => {
                   <Input
                     id="jobStreet"
                     type="text"
-                    label="Street Address"
+                    label="Street address"
                     placeholder="Enter work address"
                     value={formData.jobStreet}
                     onChange={(e) =>

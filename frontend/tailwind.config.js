@@ -62,7 +62,7 @@ module.exports = {
           'Segoe UI',
           'sans-serif',
         ],
-        serif: ['"Source Serif Pro"', 'Georgia', 'serif'],
+        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
       },
       boxShadow: {
         subtle: '0 1px 2px 0 rgb(43 45 66 / 0.04)',

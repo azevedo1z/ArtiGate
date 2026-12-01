@@ -27,9 +27,7 @@ const MyReviewsPage: React.FC = () => {
         const data = await reviewService.getMyReviews();
         setReviews(data);
       } catch (error) {
-        toast.error(
-          extractErrorMessage(error, 'Failed to load your reviews.')
-        );
+        toast.error(extractErrorMessage(error, 'Failed to load your reviews.'));
       } finally {
         setIsLoading(false);
       }
@@ -43,9 +41,6 @@ const MyReviewsPage: React.FC = () => {
       <Container size="lg" className="space-y-8 py-10">
         <div className="flex justify-between items-end gap-4 flex-wrap">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-              Activity
-            </p>
             <h1 className="text-3xl font-semibold text-ink-800 tracking-tight">
               My Reviews
             </h1>
@@ -72,9 +67,7 @@ const MyReviewsPage: React.FC = () => {
           </div>
         ) : reviews.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 space-y-5 text-center border border-dashed border-ink-200 rounded-lg">
-            <div className="h-12 w-12 bg-ink-50 rounded-md flex items-center justify-center">
-              <Eye className="h-6 w-6 text-ink-400" />
-            </div>
+            <Eye className="h-8 w-8 text-ink-300" />
             <div>
               <p className="text-ink-800 font-medium">No reviews yet</p>
               <p className="text-ink-400 text-sm mt-1">
@@ -98,9 +91,7 @@ const MyReviewsPage: React.FC = () => {
               >
                 <div className="p-5 flex-1 space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="h-8 w-8 bg-accent-50 rounded-md flex items-center justify-center">
-                      <Eye className="h-4 w-4 text-accent-600" />
-                    </div>
+                    <Eye className="h-4 w-4 text-ink-400" />
                     <div
                       className={`inline-flex items-center gap-1 border rounded-full px-2.5 py-0.5 ${scoreColor(
                         review.score
@@ -115,7 +106,7 @@ const MyReviewsPage: React.FC = () => {
 
                   {review.article?.summary && (
                     <div className="space-y-1">
-                      <p className="text-[11px] font-semibold text-ink-500 uppercase tracking-wide">
+                      <p className="text-xs font-medium text-ink-500">
                         Article
                       </p>
                       <p className="text-ink-700 text-sm leading-relaxed line-clamp-3">
@@ -126,7 +117,7 @@ const MyReviewsPage: React.FC = () => {
 
                   {review.commentary && (
                     <div className="space-y-1">
-                      <p className="text-[11px] font-semibold text-ink-500 uppercase tracking-wide">
+                      <p className="text-xs font-medium text-ink-500">
                         Your commentary
                       </p>
                       <p className="text-ink-700 text-sm leading-relaxed line-clamp-3">

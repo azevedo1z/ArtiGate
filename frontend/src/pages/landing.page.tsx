@@ -13,11 +13,6 @@ const LandingPage: React.FC = () => {
     <Wrapper>
       <Container size="lg" className="text-center space-y-14 py-20">
         <div className="flex flex-col items-center gap-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ink-200 text-xs font-medium text-ink-500 tracking-wide uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
-            Modern Scholar Platform
-          </div>
-
           <header className="space-y-5 max-w-3xl">
             <h1 className="text-5xl sm:text-6xl font-bold text-ink-800 leading-[1.05] tracking-tight">
               Where academic work meets{' '}
@@ -65,7 +60,7 @@ const LandingPage: React.FC = () => {
           <Card
             icon={<Star className="h-5 w-5" />}
             title="Registration"
-            description="Seamless participant registration and management for conference attendees."
+            description="Register participants and manage conference attendance in one place."
             iconTone="ink"
           />
         </div>

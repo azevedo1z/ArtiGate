@@ -8,6 +8,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   leadingIcon?: ReactNode;
   trailingIcon?: ReactNode;
   onTrailingIconClick?: () => void;
+  trailingIconLabel?: string;
   mask?: string;
 }
 
@@ -20,6 +21,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       leadingIcon = null,
       trailingIcon = null,
       onTrailingIconClick,
+      trailingIconLabel,
       id,
       mask,
       ...props
@@ -32,7 +34,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const baseClassName =
       'w-full px-3.5 py-2.5 text-sm bg-snow text-ink-800 placeholder:text-ink-300 border border-ink-200 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition-colors duration-150 disabled:bg-ink-50 disabled:text-ink-400';
     const labelClassName =
-      'text-xs font-medium text-ink-600 uppercase tracking-wide flex items-center gap-2';
+      'text-xs font-medium text-ink-600 flex items-center gap-2';
 
     const errorClassName =
       'border-red-400 focus:ring-red-500/30 focus:border-red-500';
@@ -47,7 +49,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       'absolute right-3 top-1/2 transform -translate-y-1/2 text-ink-400 hover:text-ink-600 transition-colors duration-150';
 
     const trailingIconButtonClassName =
-      trailingIcon && onTrailingIconClick ? 'cursor-pointer' : '';
+      'rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/30';
 
     const finalClassName = [
       baseClassName,
@@ -98,14 +100,19 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           {leadingIcon && (
             <div className={leadingIconClassName}>{leadingIcon}</div>
           )}
-          {trailingIcon && (
-            <div
-              className={`${trailingIconClassName} ${trailingIconButtonClassName}`}
-              onClick={onTrailingIconClick}
-            >
-              {trailingIcon}
-            </div>
-          )}
+          {trailingIcon &&
+            (onTrailingIconClick ? (
+              <button
+                type="button"
+                aria-label={trailingIconLabel}
+                className={`${trailingIconClassName} ${trailingIconButtonClassName}`}
+                onClick={onTrailingIconClick}
+              >
+                {trailingIcon}
+              </button>
+            ) : (
+              <div className={trailingIconClassName}>{trailingIcon}</div>
+            ))}
         </div>
         {error && <span className={textErrorClassName}>{error}</span>}
       </div>

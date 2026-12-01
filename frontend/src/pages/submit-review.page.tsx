@@ -108,9 +108,6 @@ const SubmitReviewPage: React.FC = () => {
     <Wrapper centered={false}>
       <Container size="sm" noDefaultPadding className="space-y-8 px-4 py-10">
         <div className="space-y-1">
-          <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-            Peer review
-          </p>
           <h1 className="text-3xl font-semibold text-ink-800 tracking-tight">
             Submit Review
           </h1>
@@ -124,14 +121,12 @@ const SubmitReviewPage: React.FC = () => {
             <section className="p-6 space-y-4">
               <div className="flex items-center gap-2">
                 <FileText className="h-4 w-4 text-ink-400" />
-                <h2 className="text-xs font-semibold text-ink-500 uppercase tracking-wide">
-                  Article
-                </h2>
+                <h2 className="text-sm font-semibold text-ink-700">Article</h2>
               </div>
               <div className="space-y-1.5">
                 <label
                   htmlFor="articleSelect"
-                  className="text-xs font-medium text-ink-600 uppercase tracking-wide block"
+                  className="text-xs font-medium text-ink-600 block"
                 >
                   Select article <span className="text-red-500">*</span>
                 </label>
@@ -162,14 +157,14 @@ const SubmitReviewPage: React.FC = () => {
             <section className="p-6 space-y-5">
               <div className="flex items-center gap-2">
                 <Eye className="h-4 w-4 text-ink-400" />
-                <h2 className="text-xs font-semibold text-ink-500 uppercase tracking-wide">
+                <h2 className="text-sm font-semibold text-ink-700">
                   Evaluation
                 </h2>
               </div>
 
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-medium text-ink-600 uppercase tracking-wide">
+                  <label className="text-xs font-medium text-ink-600">
                     Score <span className="text-red-500">*</span>
                   </label>
                   <span className="text-2xl font-semibold text-primary-600 tabular-nums">

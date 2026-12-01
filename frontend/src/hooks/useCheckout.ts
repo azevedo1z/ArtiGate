@@ -46,7 +46,10 @@ const reportPaymentResult = (
     return;
   }
   toast.error(
-    `Payment ${status}: ${failureReason ?? 'An error occurred, try again.'}`
+    `Payment ${status}: ${
+      failureReason ??
+      'no reason was given. Check your card details and try again.'
+    }`
   );
 };
 

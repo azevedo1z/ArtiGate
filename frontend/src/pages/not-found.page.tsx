@@ -11,13 +11,9 @@ const NotFoundPage: React.FC = () => {
   return (
     <Wrapper>
       <Container size="sm" className="text-center space-y-6 py-24">
-        <div className="mx-auto h-14 w-14 bg-ink-50 rounded-md flex items-center justify-center">
-          <Frown className="h-7 w-7 text-ink-400" />
-        </div>
+        <Frown className="mx-auto h-8 w-8 text-ink-300" />
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-            Error 404
-          </p>
+          <p className="text-xs font-medium text-ink-400">Error 404</p>
           <h1 className="text-3xl font-semibold text-ink-800 tracking-tight">
             Page not found
           </h1>

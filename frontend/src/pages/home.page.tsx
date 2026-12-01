@@ -40,7 +40,7 @@ const HomePage: React.FC = () => {
         toast.error(
           extractErrorMessage(
             error,
-            'An error occurred loading your roles. Please refresh the page.'
+            'Could not load your roles. Refresh the page to try again.'
           )
         );
       }
@@ -53,9 +53,6 @@ const HomePage: React.FC = () => {
     <Wrapper centered={false}>
       <Container size="lg" className="space-y-10 py-12">
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-            Dashboard
-          </p>
           <h1 className="text-3xl font-semibold text-ink-800 tracking-tight">
             Welcome
             {userData?._name ? `, ${userData._name.split(' ')[0]}` : ''}.

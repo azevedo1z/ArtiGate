@@ -56,9 +56,6 @@ const CheckoutPage: React.FC = () => {
     <Wrapper centered={false}>
       <Container size="md" className="space-y-6 py-12">
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-            Checkout
-          </p>
           <h1 className="text-3xl font-semibold text-ink-800 tracking-tight">
             Pay your access fee
           </h1>
@@ -87,7 +84,7 @@ const CheckoutPage: React.FC = () => {
           <section className="p-6 space-y-5">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-6 w-6 text-primary-500" />
-              <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
+              <p className="text-xs font-medium text-ink-400">
                 Amount is set by ArtiGate at checkout
               </p>
             </div>
@@ -96,7 +93,7 @@ const CheckoutPage: React.FC = () => {
           <section className="p-6 space-y-5">
             <div className="flex items-center gap-2">
               <CreditCard className="h-4 w-4 text-ink-400" />
-              <h2 className="text-xs font-semibold text-ink-500 uppercase tracking-wide">
+              <h2 className="text-sm font-semibold text-ink-700">
                 Card details
               </h2>
             </div>
@@ -104,7 +101,7 @@ const CheckoutPage: React.FC = () => {
             <Input
               id="cardNumber"
               type="text"
-              label="Card Number"
+              label="Card number"
               placeholder="1234 5678 9012 3456"
               value={formData.cardNumber}
               onChange={(e) => handleChange('cardNumber', e.target.value)}
@@ -116,7 +113,7 @@ const CheckoutPage: React.FC = () => {
             <Input
               id="cardholderName"
               type="text"
-              label="Cardholder Name"
+              label="Cardholder name"
               placeholder="As printed on the card"
               value={formData.cardholderName}
               onChange={(e) => handleChange('cardholderName', e.target.value)}
@@ -154,7 +151,7 @@ const CheckoutPage: React.FC = () => {
           <section className="p-6 space-y-5">
             <div className="flex items-center gap-2">
               <UserIcon className="h-4 w-4 text-ink-400" />
-              <h2 className="text-xs font-semibold text-ink-500 uppercase tracking-wide">
+              <h2 className="text-sm font-semibold text-ink-700">
                 Payer identification (optional)
               </h2>
             </div>
@@ -167,9 +164,9 @@ const CheckoutPage: React.FC = () => {
               <div className="space-y-1.5">
                 <label
                   htmlFor="identificationType"
-                  className="text-xs font-medium text-ink-600 uppercase tracking-wide block"
+                  className="text-xs font-medium text-ink-600 block"
                 >
-                  Document Type
+                  Document type
                 </label>
                 <Select
                   id="identificationType"
@@ -184,7 +181,7 @@ const CheckoutPage: React.FC = () => {
               <Input
                 id="identificationNumber"
                 type="number"
-                label="Document Number"
+                label="Document number"
                 placeholder="Numbers only"
                 value={formData.identificationNumber}
                 onChange={(e) =>

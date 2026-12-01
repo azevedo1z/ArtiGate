@@ -33,13 +33,13 @@ const LoginPage: React.FC = () => {
       const userData = await authService.getCurrentUser();
       dispatch(setUser(userData));
 
-      toast.success('Welcome back.');
+      toast.success('Signed in.');
       navigate(ROUTES.HOME);
     } catch (error) {
       toast.error(
         extractErrorMessage(
           error,
-          'An error occurred during login. Please try again or check your credentials.'
+          'Could not sign you in. Check your email and password, then try again.'
         )
       );
     } finally {
@@ -52,10 +52,10 @@ const LoginPage: React.FC = () => {
       <Container size="sm" noDefaultPadding className="max-w-md space-y-8 px-4">
         <div className="text-center space-y-2">
           <h1 className="text-3xl font-semibold text-ink-800 tracking-tight">
-            Welcome back
+            Sign in
           </h1>
           <p className="text-ink-500 text-sm">
-            Sign in to continue to your ArtiGate workspace.
+            Continue to your ArtiGate workspace.
           </p>
         </div>
 
@@ -86,6 +86,9 @@ const LoginPage: React.FC = () => {
                 ) : (
                   <Eye className="h-4 w-4" />
                 )
+              }
+              trailingIconLabel={
+                showPassword ? 'Hide password' : 'Show password'
               }
               onTrailingIconClick={() => setShowPassword(!showPassword)}
               required

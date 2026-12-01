@@ -12,6 +12,7 @@ import {
   Eye,
   MessageSquare,
   Download,
+  Loader2,
 } from 'lucide-react';
 import Container from '../components/container.component';
 import Wrapper from '../components/wrapper.component';
@@ -93,9 +94,6 @@ const MyArticlesPage: React.FC = () => {
       <Container size="lg" className="space-y-8 py-10">
         <div className="flex justify-between items-end gap-4 flex-wrap">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-ink-400 uppercase tracking-wide">
-              Library
-            </p>
             <h1 className="text-3xl font-semibold text-ink-800 tracking-tight">
               My Articles
             </h1>
@@ -122,9 +120,7 @@ const MyArticlesPage: React.FC = () => {
           </div>
         ) : articles.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 space-y-5 text-center border border-dashed border-ink-200 rounded-lg">
-            <div className="h-12 w-12 bg-ink-50 rounded-md flex items-center justify-center">
-              <FileText className="h-6 w-6 text-ink-400" />
-            </div>
+            <FileText className="h-8 w-8 text-ink-300" />
             <div>
               <p className="text-ink-800 font-medium">No articles yet</p>
               <p className="text-ink-400 text-sm mt-1">
@@ -151,9 +147,7 @@ const MyArticlesPage: React.FC = () => {
                   <div className="p-5">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-start gap-3 flex-1 min-w-0">
-                        <div className="h-8 w-8 bg-primary-50 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <FileText className="h-4 w-4 text-primary-500" />
-                        </div>
+                        <FileText className="h-4 w-4 text-ink-400 flex-shrink-0 mt-1" />
                         <p className="text-ink-700 text-sm leading-relaxed line-clamp-2 flex-1">
                           {article._summary}
                         </p>
@@ -182,7 +176,7 @@ const MyArticlesPage: React.FC = () => {
                           className="inline-flex items-center gap-1 text-xs font-medium text-primary-500 hover:text-primary-600 transition-colors px-2 py-1 rounded-md hover:bg-primary-50 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {downloadingId === article._id ? (
-                            <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary-500 border-t-transparent" />
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
                           ) : (
                             <Download className="h-3.5 w-3.5" />
                           )}
@@ -204,7 +198,7 @@ const MyArticlesPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mt-2 pl-11">
+                    <div className="mt-2 pl-7">
                       <p className="text-[11px] text-ink-300 font-mono truncate">
                         {article._id}
                       </p>
@@ -224,8 +218,8 @@ const MyArticlesPage: React.FC = () => {
                         </div>
                       ) : (
                         <div className="space-y-3">
-                          <p className="text-[11px] font-semibold text-ink-500 uppercase tracking-wide">
-                            {reviews.length} Review
+                          <p className="text-xs font-medium text-ink-500">
+                            {reviews.length} review
                             {reviews.length !== 1 ? 's' : ''}
                           </p>
                           {reviews.map((review) => (

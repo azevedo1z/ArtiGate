@@ -8,8 +8,7 @@ interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 
 const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
   ({ label, placeholder, error, className = '', ...props }, ref) => {
-    const labelClassName =
-      'text-xs font-medium text-ink-600 uppercase tracking-wide';
+    const labelClassName = 'text-xs font-medium text-ink-600';
     const baseTextAreaClassName =
       'w-full rounded-md border px-3.5 py-2.5 text-sm min-h-[96px] resize-y bg-snow text-ink-800 placeholder:text-ink-300 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition-colors duration-150';
     const borderTextAreaClassName = error

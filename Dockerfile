@@ -32,4 +32,7 @@ RUN mkdir -p /app/uploads/articles && chown -R node:node /app/uploads
 
 USER node
 EXPOSE 3000
+# The API has no health route, so this checks that the port accepts connections.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD node -e "require('net').connect(process.env.PORT || 3000, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))"
 CMD ["node", "backend-api/dist/main.js"]
